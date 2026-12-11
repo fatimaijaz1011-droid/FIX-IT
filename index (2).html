@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FixIt – Photo-Based Home Repair Guides</title>
+  <meta name="description" content="Upload a photo of something broken and get a step-by-step repair guide, the tools you need and video links.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('fixit_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#/"><span class="brand-mark">🔧</span><span>Fix<b>It</b></span></a>
+      <nav id="main-nav" class="nav-links" aria-label="Main">
+        <a href="#/" data-route="home">Home</a>
+        <a href="#/repair" data-route="repair">Fix Something</a>
+        <a href="#/guides" data-route="guides">Guides</a>
+        <a href="#/contacts" data-route="contacts">Contacts</a>
+        <a href="#/premium" data-route="premium">Premium</a>
+        <a href="#/about" data-route="about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button"></button>
+        <span id="acct"></span>
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <!-- ============ HOME ============ -->
+  <section class="view " id="view-home" hidden>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">A photo-based repair guide website</p>
+          <h1>Something broke? <em>Show it.</em> Then fix it.</h1>
+          <p class="lead">Upload a photo of the broken item. FixIt suggests what the problem might be and gives you a step-by-step guide, the tools you need and videos to watch — all in one place.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#/repair">📷 Upload a photo</a>
+            <a class="btn btn-ghost" href="#/guides">Browse guides</a>
+          </div>
+          <ul class="hero-points">
+            <li>Free to start</li><li>Tools &amp; materials list</li><li>Video links</li><li>Safety reminders</li>
+          </ul>
+        </div>
+        <div class="demo-card" aria-hidden="true">
+          <div class="demo-photo">🚰<span>📷 leaking-tap.jpg</span></div>
+          <div class="demo-line"><b>1</b> We think: <strong>&nbsp;Leaking tap — 88% match</strong></div>
+          <div class="demo-line"><b>2</b> Tools: spanner, screwdriver, PTFE tape</div>
+          <div class="demo-line"><b>3</b> 7 easy steps · ⏱ 20–30 min</div>
+          <div class="demo-line"><b>▶</b> Video guide on YouTube</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section" style="padding-top:1rem">
+      <div class="wrap stats">
+        <div><b id="n-guides">14</b><span>repair guides</span></div>
+        <div><b>5</b><span>categories</span></div>
+        <div><b>1 photo</b><span>is all you need</span></div>
+        <div><b>4 weeks</b><span>to build this project</span></div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section alt">
+      <div class="wrap grid grid-2" style="align-items:center;gap:3rem">
+        <div>
+          <p class="eyebrow">The problem</p>
+          <h2>Hard to describe, harder to search</h2>
+          <p>When something breaks at home, most people do not know what is wrong or how to fix it. Information is spread across many websites and videos, and it is hard to tell which one matches the exact problem. Describing a broken object in words is not always easy either.</p>
+          <p><strong>FixIt solves this</strong> by letting you simply show the problem with a photo and then giving you all the repair help in one place.</p>
+        </div>
+        <div class="card">
+          <h3>Our aims</h3>
+          <ul class="check-list">
+            <li>Upload a photo of a broken item and get repair help</li>
+            <li>Clear step-by-step repair instructions</li>
+            <li>Tools and materials needed for each repair</li>
+            <li>Video links that show how to do it</li>
+            <li>Safe storage of user data</li>
+            <li>A simple premium plan (test mode)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">How FixIt works</p>
+          <h2>From a broken thing to a fixed thing in seven steps</h2>
+        </div>
+        <ol class="steps-flow">
+          <li><span class="em">🔐</span><h3>Sign in</h3><p>Log in and open the repair page.</p></li>
+          <li><span class="em">📷</span><h3>Upload a photo</h3><p>Upload or take a picture and add a short note.</p></li>
+          <li><span class="em">🧠</span><h3>Problem detection</h3><p>Image recognition suggests the object and what may be wrong.</p></li>
+          <li><span class="em">🪜</span><h3>Repair guide</h3><p>Get simple step-by-step instructions.</p></li>
+          <li><span class="em">🧰</span><h3>Tools list</h3><p>See the tools and materials needed first.</p></li>
+          <li><span class="em">▶️</span><h3>Watch videos</h3><p>Open video links that explain the repair.</p></li>
+          <li><span class="em">⭐</span><h3>Save it</h3><p>Save the guide; the repair goes into your history.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section alt" id="features">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">Key features</p>
+          <h2>Everything you need to repair at home</h2>
+        </div>
+        <div class="grid grid-4">
+          <article class="card feature"><div class="ico">📷</div><h3>Photo upload</h3><p>Upload a picture of the broken item — drag and drop, browse, or use your phone camera.</p></article>
+          <article class="card feature"><div class="ico">🧠</div><h3>Problem detection</h3><p>Suggests what the object is and what the problem might be, with a match score.</p></article>
+          <article class="card feature"><div class="ico">🪜</div><h3>Repair guide</h3><p>Simple step-by-step instructions with a picture icon and a tick-off checklist.</p></article>
+          <article class="card feature"><div class="ico">🧰</div><h3>Tools &amp; materials</h3><p>Shows exactly what you need before you start.</p></article>
+          <article class="card feature"><div class="ico">▶️</div><h3>Video links</h3><p>Links to helpful YouTube repair videos for the problem.</p></article>
+          <article class="card feature"><div class="ico">👤</div><h3>User accounts</h3><p>Sign up, log in and manage your profile page.</p></article>
+          <article class="card feature"><div class="ico">🗄️</div><h3>Database</h3><p>Stores user details, uploaded repairs, saved guides and repair history.</p></article>
+          <article class="card feature"><div class="ico">♥</div><h3>Favourites &amp; history</h3><p>Save guides and look back at your past repairs any time.</p></article>
+          <article class="card feature"><div class="ico">🔎</div><h3>Search</h3><p>Prefer typing? Search for a repair instead of uploading a photo.</p></article>
+          <article class="card feature"><div class="ico">⭐</div><h3>Premium payment</h3><p>A premium plan with extra features, using a payment gateway in test mode.</p></article>
+          <article class="card feature"><div class="ico">🌙</div><h3>Dark mode</h3><p>Switch the theme any time from the header or your settings.</p></article>
+          <article class="card feature"><div class="ico">🐙</div><h3>GitHub</h3><p>Full project code with regular updates stored in a GitHub repository.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- USERS -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">Intended users</p>
+          <h2>Made for people who want to fix things themselves</h2>
+        </div>
+        <div class="grid grid-4 center">
+          <div class="card"><div style="font-size:2.4rem">🎓</div><h3>Students</h3><p class="muted">Learn basic repair skills on a budget.</p></div>
+          <div class="card"><div style="font-size:2.4rem">🏠</div><h3>House owners</h3><p class="muted">Solve small household problems quickly.</p></div>
+          <div class="card"><div style="font-size:2.4rem">🔑</div><h3>Renters</h3><p class="muted">Fix small issues without waiting for a repair visit.</p></div>
+          <div class="card"><div style="font-size:2.4rem">🛠️</div><h3>Beginners</h3><p class="muted">Anyone who wants to learn simple DIY.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY -->
+    <section class="section alt" id="safety">
+      <div class="wrap grid grid-2" style="gap:2rem;align-items:center">
+        <div>
+          <p class="eyebrow">Limitations &amp; safety</p>
+          <h2>Your safety comes first</h2>
+          <p>Every guide includes a short safety reminder, such as wearing gloves or switching things off first.</p>
+        </div>
+        <div class="notice danger" style="margin:0">
+          <h3>⚠️ Electricity and gas repairs are not included</h3>
+          <p>FixIt does not give guides for repairs involving electricity or gas. If your photo or note mentions these, we will tell you to contact a qualified specialist.</p>
+        </div>
+      </div>
+      <div class="wrap grid grid-3" style="margin-top:1.4rem">
+        <div class="card"><h3>🔍 Suggestions only</h3><p class="muted" style="margin:0">Photo recognition may not always be correct, so the result is shown as a suggestion and you can always search manually.</p></div>
+        <div class="card"><h3>💳 Test-mode payments</h3><p class="muted" style="margin:0">The payment system only works in test mode, so no real money is used.</p></div>
+        <div class="card"><h3>🔒 Privacy</h3><p class="muted" style="margin:0">Passwords are stored in a protected (hashed) form and photos are only used for the repair guide.</p></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="wrap">
+        <div class="cta-band">
+          <h2>Ready to fix it?</h2>
+          <p>Create a free account and upload your first photo in under a minute.</p>
+          <a class="btn btn-primary" href="#/login?tab=signup">Get started free</a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ REPAIR ============ -->
+  <section class="view wrap main-pad" id="view-repair" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Repair page</p>
+      <h1>What needs fixing?</h1>
+      <p class="lead">Show us a photo or type what is wrong. We will suggest the problem and give you a guide.</p>
+      <span class="quota" id="quota"></span>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" role="tab" data-tab="photo-tab" aria-selected="true">📷 Upload a photo</button>
+      <button class="tab-btn" role="tab" data-tab="search" aria-selected="false">🔎 Search by typing</button>
+    </div>
+
+    <!-- PHOTO TAB -->
+    <section id="photo-tab" class="tab-panel">
+      <div class="repair-grid">
+        <div>
+          <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a photo">
+            <div class="big">📤</div>
+            <h3>Drop a photo here, or tap to choose</h3>
+            <p class="muted" style="margin:0">JPG, PNG or WEBP · up to 8 MB · on a phone you can take a picture</p>
+          </div>
+          <input id="photo" type="file" accept="image/*" hidden>
+          <div id="preview-box" class="preview-box" hidden>
+            <img id="preview" alt="Your uploaded photo">
+            <button id="remove-photo" class="icon-btn" type="button" aria-label="Remove photo">✕</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="form-row">
+            <label class="field" for="note">Short note (optional)</label>
+            <textarea id="note" maxlength="200" placeholder="e.g. The tap keeps dripping even when it is closed"></textarea>
+            <p class="muted small" style="margin:.3rem 0 0">A note makes the suggestion more accurate.</p>
+          </div>
+          <button id="analyze" class="btn btn-primary btn-block" type="button" disabled>🔍 Analyse photo</button>
+          <p class="muted small" style="margin:.8rem 0 0">🔒 Your photo is only used to find the repair guide.</p>
+        </div>
+      </div>
+      <div id="results" hidden style="margin-top:2rem"></div>
+    </section>
+
+    <!-- SEARCH TAB -->
+    <section id="search" class="tab-panel" hidden>
+      <form id="search-form" class="form-row" style="max-width:520px">
+        <label class="field" for="q">Search for a repair</label>
+        <input id="q" type="search" placeholder="e.g. leaking tap, wobbly chair, zipper…" autocomplete="off">
+      </form>
+      <div id="search-results"></div>
+    </section>
+
+    <div class="notice safety" style="margin-top:2rem">
+      <b>⚠️ Safety:</b> FixIt does not cover repairs involving <b>electricity or gas</b>. Please contact a specialist for these.
+    </div>
+  </section>
+
+  <!-- ============ GUIDES ============ -->
+  <section class="view wrap main-pad" id="view-guides" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Guide library</p>
+      <h1>All repair guides</h1>
+      <p class="lead">Each guide has steps, tools, materials, a safety reminder and video links.</p>
+    </div>
+
+    <div class="toolbar">
+      <input id="filter" type="search" placeholder="🔎 Filter guides…" aria-label="Filter guides" autocomplete="off">
+      <span id="count" class="muted"></span>
+    </div>
+    <div id="chips" class="chips" role="group" aria-label="Categories"></div>
+    <div id="grid" class="grid grid-3"></div>
+  </section>
+
+  <!-- ============ GUIDE ============ -->
+  <section class="view wrap" id="view-guide" hidden><div id="guide"></div></section>
+
+  <!-- ============ LOGIN ============ -->
+  <section class="view wrap auth-wrap" id="view-login" hidden>
+    <div class="card auth-card">
+      <div class="tabs" role="tablist" style="display:flex">
+        <button class="tab-btn" data-tab="login" aria-selected="true" style="flex:1">Log in</button>
+        <button class="tab-btn" data-tab="signup" aria-selected="false" style="flex:1">Sign up</button>
+      </div>
+      <h1 id="auth-title" style="font-size:1.7rem">Welcome back</h1>
+
+      <form id="login-form" novalidate>
+        <div class="form-row"><label class="field" for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="email" required></div>
+        <div class="form-row"><label class="field" for="login-pass">Password</label>
+          <div class="pw-box"><input id="login-pass" type="password" autocomplete="current-password" required><button type="button" class="toggle-pw">Show</button></div></div>
+        <p class="err" id="login-err" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+      </form>
+
+      <form id="signup-form" hidden novalidate>
+        <div class="form-row"><label class="field" for="su-name">Full name</label>
+          <input id="su-name" type="text" autocomplete="name" required></div>
+        <div class="form-row"><label class="field" for="su-email">Email</label>
+          <input id="su-email" type="email" autocomplete="email" required></div>
+        <div class="form-row"><label class="field" for="su-pass">Password (min 6 characters)</label>
+          <div class="pw-box"><input id="su-pass" type="password" autocomplete="new-password" required><button type="button" class="toggle-pw">Show</button></div></div>
+        <div class="form-row"><label class="field" for="su-pass2">Confirm password</label>
+          <input id="su-pass2" type="password" autocomplete="new-password" required></div>
+        <p class="err" id="signup-err" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+
+      <p class="muted small" style="margin:1rem 0 0">🔒 Passwords are saved in hashed form. Accounts are saved in the FixIt database.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section class="view wrap main-pad" id="view-profile" hidden>
+    <div class="page-head">
+      <div class="profile-head">
+        <div class="avatar" id="p-avatar">F</div>
+        <div>
+          <h1 id="p-name">Name</h1>
+          <p class="muted" style="margin:0"><span id="p-email"></span> · <span id="p-since"></span></p>
+          <div style="margin-top:.4rem" id="p-plan"></div>
+        </div>
+        <a class="btn btn-primary" href="#/repair" style="margin-left:auto">📷 New repair</a>
+      </div>
+    </div>
+
+    <div class="mini-stats">
+      <div class="card"><b id="stat-saved">0</b><span class="muted">saved guides</span></div>
+      <div class="card"><b id="stat-repairs">0</b><span class="muted">repairs in history</span></div>
+      <div class="card"><b id="stat-scans">0</b><span class="muted">scans left today</span></div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" data-tab="favs-tab" aria-selected="true">♥ Saved guides</button>
+      <button class="tab-btn" data-tab="history-tab" aria-selected="false">🕘 Repair history</button>
+      <button class="tab-btn" data-tab="settings-tab" aria-selected="false">⚙️ Settings</button>
+    </div>
+
+    <section id="favs-tab" class="tab-panel"><div id="favs" class="grid grid-3"></div></section>
+
+    <section id="history-tab" class="tab-panel" hidden>
+      <div class="toolbar"><h2 style="margin:0;font-size:1.3rem">Your past repairs</h2><button class="btn btn-ghost btn-sm" id="clear-history" type="button">Clear history</button></div>
+      <div id="history"></div>
+    </section>
+
+    <section id="settings-tab" class="tab-panel" hidden>
+      <div class="settings-grid">
+        <div class="card">
+          <h3>Profile</h3>
+          <form id="name-form">
+            <div class="form-row"><label class="field" for="set-name">Display name</label><input id="set-name" type="text"></div>
+            <button class="btn btn-brand btn-sm" type="submit">Save name</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Appearance</h3>
+          <label class="switch"><input type="checkbox" id="setting-dark"> Dark mode</label>
+        </div>
+        <div class="card">
+          <h3>Plan</h3>
+          <div id="plan-box"></div>
+        </div>
+        <div class="card danger-zone">
+          <h3>Account</h3>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" id="logout" type="button">Log out</button>
+            <button class="btn btn-danger btn-sm" id="delete-account" type="button">Delete account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ CONTACTS ============ -->
+  <section class="view wrap main-pad" id="view-contacts" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Get help</p>
+      <h1>Repair contacts</h1>
+      <p class="lead">People you can call when a repair needs a specialist.</p>
+    </div>
+    <p class="muted small" id="contact-note">Only the site owner (the first account created) can add or edit contacts.</p>
+    <div class="card" id="contact-form-box" style="max-width:520px;margin-bottom:1.4rem" hidden>
+      <h2 id="contact-title" style="font-size:1.3rem">Add a contact</h2>
+      <form id="contact-form" novalidate>
+        <div class="form-row"><label class="field" for="contact-name">Person's name</label><input id="contact-name" type="text" maxlength="60"></div>
+        <div class="form-row"><label class="field" for="contact-phone">Phone number</label><input id="contact-phone" type="text" inputmode="tel" maxlength="20"></div>
+        <div class="form-row"><label class="field" for="contact-type">Type of work</label><select id="contact-type"></select></div>
+        <div class="form-row"><label class="field" for="contact-photo">Picture (optional)</label><input id="contact-photo" type="file" accept="image/*"></div>
+        <p class="muted small">Add a person only with their permission. Everyone using the site can see these details.</p>
+        <p class="err" id="contact-err" role="alert"></p>
+        <button class="btn btn-primary btn-sm" type="submit">Save contact</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="contact-cancel">Clear</button>
+      </form>
+    </div>
+    <div id="contact-list" class="grid grid-3"></div>
+  </section>
+
+  <!-- ============ PREMIUM ============ -->
+  <section class="view wrap main-pad" id="view-premium" hidden>
+    <div class="page-head center">
+      <p class="eyebrow">FixIt Premium</p>
+      <h1>Fix more, with fewer limits</h1>
+      <p class="lead" style="margin-inline:auto">Unlock unlimited photo scans and every full guide.</p>
+    </div>
+
+    <div class="notice test center" style="max-width:640px;margin-inline:auto">
+      🧪 <b>Test mode:</b> this is a school project. No real money is charged — use test card <b>4242 4242 4242 4242</b>.
+    </div>
+
+    <div id="premium-active" class="card center" style="max-width:520px;margin:2rem auto" hidden>
+      <div style="font-size:3rem">⭐</div>
+      <h2>You are Premium!</h2>
+      <p class="muted">Unlimited scans and all guides are unlocked. Manage your plan from your profile.</p>
+      <a class="btn btn-brand" href="#/profile">Go to profile</a>
+    </div>
+
+    <div id="plan-cards" class="grid grid-3" style="margin-top:2.2rem">
+      <article class="card plan">
+        <h3>Free</h3>
+        <div class="price">$0<small> / forever</small></div>
+        <ul>
+          <li>3 photo scans per day</li>
+          <li>Most repair guides</li>
+          <li>Tools, materials &amp; video links</li>
+          <li>Favourites &amp; history</li>
+          <li>Dark mode</li>
+          <li class="no">Premium guides (first 2 steps only)</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="#/login?tab=signup">Start free</a>
+      </article>
+      <article class="card plan featured">
+        <span class="ribbon">Most popular</span>
+        <h3>Premium Monthly</h3>
+        <div class="price">$4.99<small> / month</small></div>
+        <ul>
+          <li><b>Unlimited</b> photo scans</li>
+          <li>All premium guides, full steps</li>
+          <li>Everything in Free</li>
+          <li>⭐ badge on your profile</li>
+        </ul>
+        <button class="btn btn-primary btn-block" data-plan="monthly">Choose monthly</button>
+      </article>
+      <article class="card plan">
+        <h3>Premium Yearly</h3>
+        <div class="price">$39.99<small> / year</small></div>
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>Save 33%</li>
+          <li>Early access to new guides</li>
+        </ul>
+        <button class="btn btn-brand btn-block" data-plan="yearly">Choose yearly</button>
+      </article>
+    </div>
+  
+<!-- PAYMENT MODAL (test mode) -->
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pay-title">
+    <div class="card modal-card">
+      <button class="icon-btn" id="modal-close" type="button" aria-label="Close">✕</button>
+      <h2 id="pay-title" style="font-size:1.5rem">Secure checkout</h2>
+      <p class="muted" id="pay-summary"></p>
+      <div class="notice test small" style="margin-top:0">🧪 Test mode – no real money. <button type="button" class="link-btn" id="fill-test">Fill test card</button></div>
+      <form id="pay-form" novalidate>
+        <div class="form-row"><label class="field" for="card-name">Name on card</label><input id="card-name" type="text" autocomplete="cc-name"></div>
+        <div class="form-row"><label class="field" for="card-num">Card number</label><input id="card-num" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="off"></div>
+        <div class="two-col">
+          <div class="form-row"><label class="field" for="card-exp">Expiry</label><input id="card-exp" type="text" inputmode="numeric" placeholder="MM/YY" autocomplete="off"></div>
+          <div class="form-row"><label class="field" for="card-cvc">CVC</label><input id="card-cvc" type="text" inputmode="numeric" placeholder="123" autocomplete="off"></div>
+        </div>
+        <p class="err" id="pay-err" role="alert"></p>
+        <button class="btn btn-primary btn-block" id="pay-btn" type="submit">Pay now (test mode)</button>
+      </form>
+    </div>
+  </div></section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="view " id="view-about" hidden>
+    <section class="wrap page-head">
+      <p class="eyebrow">ICT Lab project proposal</p>
+      <h1>About FixIt</h1>
+      <p class="lead">FixIt: A Photo-Based Repair Guide Website — Bahria University, Department of Computer Science.</p>
+    </section>
+
+    <!-- INTRO -->
+    <section class="section" style="padding-top:1rem">
+      <div class="wrap grid grid-2" style="gap:2rem">
+        <div class="card">
+          <h2>1. Introduction</h2>
+          <p>FixIt is an interactive website that helps people repair things at home. If something is broken or not working, the user uploads a photo of it. FixIt then suggests what the problem might be and gives a step-by-step guide to fix it, along with the tools and materials needed and video links to watch.</p>
+          <p style="margin:0">The website also has user accounts, a database to store user data, a simple payment system for a premium plan, and a GitHub repository for the project code.</p>
+        </div>
+        <div class="card">
+          <h2>Aims</h2>
+          <ul class="check-list aims" style="columns:1">
+            <li>Let users upload a photo of a broken item and get repair help.</li>
+            <li>Give clear step-by-step repair instructions.</li>
+            <li>Show the tools and materials needed for each repair.</li>
+            <li>Provide video links that show how to do the repair.</li>
+            <li>Store user data safely in a database.</li>
+            <li>Add a simple payment system for a premium plan.</li>
+            <li>Build a complete, interactive, easy-to-use website within 4 weeks.</li>
+            <li>Keep the project code on GitHub.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-head center"><p class="eyebrow">Project team</p><h2>Who built FixIt</h2></div>
+        <div class="grid grid-3">
+          <div class="card team-card"><div class="avatar">F</div><h3>Fatima</h3><p class="muted" style="margin:0">Student 1<br>Enrollment No. 01-172262-009</p></div>
+          <div class="card team-card"><div class="avatar">A</div><h3>Amna Bibi</h3><p class="muted" style="margin:0">Student 2<br>Enrollment No. 01-172262-004</p></div>
+          <div class="card team-card"><div class="avatar">M</div><h3>Muhammad Abdullah</h3><p class="muted" style="margin:0">Submitted to<br>(Course instructor)</p></div>
+        </div>
+        <table class="info-table" style="margin-top:1.4rem">
+          <tbody>
+            <tr><td>Program</td><td>BS (Computational Mathematics with AI)</td></tr>
+            <tr><td>Semester</td><td>1st Semester</td></tr>
+            <tr><td>Department</td><td>Computer Science</td></tr>
+            <tr><td>Course</td><td>ICT Lab (Information and Communication Technology)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TECH -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Technologies used</p><h2>The tools behind FixIt</h2></div>
+        <table class="info-table">
+          <thead><tr><th>Part</th><th>Tool / technology</th></tr></thead>
+          <tbody>
+            <tr><td>Front end</td><td>HTML, CSS and JavaScript for the website pages</td></tr>
+            <tr><td>Back end</td><td>Python (server.py)</td></tr>
+            <tr><td>Database</td><td>SQLite or MySQL for storing data <em class="muted">(FixIt uses SQLite)</em></td></tr>
+            <tr><td>Image recognition</td><td>A ready-made image analysis service, so we do not have to build one from scratch</td></tr>
+            <tr><td>Videos</td><td>YouTube links shown inside the guides</td></tr>
+            <tr><td>Payment</td><td>A payment gateway in test mode, such as Stripe</td></tr>
+            <tr><td>Design</td><td>Figma for planning the website layout</td></tr>
+            <tr><td>Coding tool</td><td>Visual Studio Code</td></tr>
+            <tr><td>Version control</td><td>Git and GitHub</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Four-week plan</p><h2>How the project is delivered</h2></div>
+        <div class="timeline">
+          <div class="card"><h3>Week 1</h3><p style="margin:0">Plan the website, design the pages in Figma, set up the GitHub repository and build the basic pages.</p></div>
+          <div class="card"><h3>Week 2</h3><p style="margin:0">Create the database, user sign up and login, and the repair guide pages with tools and video links.</p></div>
+          <div class="card"><h3>Week 3</h3><p style="margin:0">Add photo upload with image recognition, favourites, history and search.</p></div>
+          <div class="card"><h3>Week 4</h3><p style="margin:0">Add the payment system in test mode, dark mode, test everything, fix errors and prepare the final report.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY -->
+    <section class="section" id="safety">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Limitations and safety</p><h2>What FixIt can and cannot do</h2></div>
+        <div class="grid grid-2">
+          <div class="card"><h3>🔍 Recognition is a suggestion</h3><p class="muted" style="margin:0">Photo recognition may not always be correct, so the website shows its result as a suggestion and users can also search manually.</p></div>
+          <div class="card"><h3>🦺 Safety reminders</h3><p class="muted" style="margin:0">Each guide includes a short safety reminder, such as wearing gloves or switching things off first.</p></div>
+          <div class="card"><h3>💳 Test-mode payments</h3><p class="muted" style="margin:0">The payment system only works in test mode, so no real money is used.</p></div>
+          <div class="card"><h3>🔒 Passwords &amp; photos</h3><p class="muted" style="margin:0">Passwords are stored in a protected form and uploaded photos are only used for the repair guide.</p></div>
+        </div>
+        <div class="notice danger"><h3>⚠️ Safety note</h3><p>Repairs involving electricity or gas are not included. Users are told to contact a specialist for these.</p></div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section alt">
+      <div class="wrap grid grid-2" style="gap:2rem">
+        <div class="card"><h2>Expected results</h2><p style="margin:0">A working website where users can upload a photo of a broken item, get a repair guide with the tools needed and video links, save useful guides, and create an account. The project code is available on GitHub.</p></div>
+        <div class="card"><h2>Conclusion</h2><p style="margin:0">FixIt aims to make home repairs easier by letting users show the problem with a photo and then giving them a clear guide, the tools needed and helpful videos. Through this project we gain practical experience in web development, databases, working with online services and using GitHub.</p></div>
+      </div>
+    </section>
+  </section>
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="#/"><span class="brand-mark">🔧</span><span>Fix<b>It</b></span></a>
+        <p class="muted">A photo-based repair guide website.<br>ICT Lab Project – Bahria University, Department of Computer Science.</p>
+      </div>
+      <div><h4>Explore</h4><a href="#/repair">Fix something</a><a href="#/guides">All guides</a><a href="#/premium">Premium plan</a></div>
+      <div><h4>Project</h4><a href="#/about">About &amp; plan</a><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="wrap footer-bottom">© <span id="year"></span> FixIt · Student project · Payments run in test mode only.</div>
+  </footer>
+
+  <div id="toasts" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
