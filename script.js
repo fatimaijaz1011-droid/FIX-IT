@@ -1,274 +1,25 @@
 /* =========================================================
-   FixIt – repair guide data
-   Each guide: id, title, category, icon, difficulty, time,
-   keywords (used by search + photo matching), summary,
-   causes (possible problems), tools, materials, steps,
-   safety (short reminder), video (YouTube search text),
-   premium (true = full guide needs the Premium plan)
+   FixIt – Supabase connection
+   The anon key is meant to be public. Data is protected by
+   Row Level Security rules inside Supabase.
+   Never put the "service_role" or "secret" key in this file.
    ========================================================= */
+const SUPABASE_URL = "https://oqvepltmcpabampwtujb.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xdmVwbHRtY3BhYmFtcHd0dWpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMzYxMjksImV4cCI6MjExMjgxMjEyOX0.ci2esnKfjQTdwB3jGTBe1_dO2IgJhkp8Cqynge4Buvg";
 
-const GUIDES = [
-  {
-    id: "leaky-tap", title: "Leaking / Dripping Tap", category: "Plumbing", icon: "🚰",
-    difficulty: "Easy", time: "20–30 min",
-    keywords: ["tap", "faucet", "drip", "leak", "water jug", "washbasin", "sink", "spout", "water"],
-    summary: "A dripping tap wastes water and is usually caused by a worn washer or O-ring.",
-    causes: ["Worn rubber washer", "Damaged O-ring", "Loose packing nut", "Corroded valve seat"],
-    tools: ["Adjustable spanner", "Screwdriver", "Pliers", "Small bowl or cloth"],
-    materials: ["Replacement washer / O-ring set", "Plumber's tape (PTFE)", "Old towel"],
-    steps: [
-      { i: "🚱", t: "Turn off the water", d: "Close the isolation valve under the sink, then open the tap to drain what is left in the pipe." },
-      { i: "🔩", t: "Remove the handle", d: "Pop off the decorative cap, undo the screw underneath and lift the handle away." },
-      { i: "🔧", t: "Unscrew the packing nut", d: "Use the adjustable spanner to loosen the nut and pull out the tap's inner stem (cartridge)." },
-      { i: "🔍", t: "Inspect and replace", d: "Look at the rubber washer at the bottom of the stem and the O-ring around it. Replace both with matching new ones." },
-      { i: "🧵", t: "Wrap the threads", d: "Wind 2–3 turns of plumber's tape clockwise around the threads for a watertight seal." },
-      { i: "🔁", t: "Reassemble", d: "Put the stem, nut, handle and screw back in the reverse order. Do not over-tighten." },
-      { i: "✅", t: "Test", d: "Turn the water on slowly and check for drips for a few minutes." }
-    ],
-    safety: "Wear gloves, keep the area dry and make sure the water is switched off before taking anything apart.",
-    video: "how to fix a leaking tap washer", premium: false
-  },
-  {
-    id: "clogged-sink", title: "Clogged Sink or Slow Drain", category: "Plumbing", icon: "🪠",
-    difficulty: "Easy", time: "15–30 min",
-    keywords: ["clog", "blocked", "drain", "sink", "plunger", "slow", "basin", "washbasin", "kitchen sink", "bathtub", "tub"],
-    summary: "Water that drains slowly is normally blocked by hair, grease or soap build-up in the trap.",
-    causes: ["Hair and soap scum", "Grease build-up", "Food waste", "Blocked P-trap"],
-    tools: ["Plunger", "Bucket", "Adjustable pliers", "Old toothbrush", "Rubber gloves"],
-    materials: ["Baking soda", "White vinegar", "Hot water", "Old towel"],
-    steps: [
-      { i: "🧤", t: "Clear the area", d: "Remove standing items under the sink, put a bucket below the pipe and put on gloves." },
-      { i: "🪠", t: "Try the plunger first", d: "Cover the drain with the plunger, add a little water for a seal and pump firmly 10–15 times." },
-      { i: "🧪", t: "Baking soda + vinegar", d: "Pour half a cup of baking soda, then half a cup of vinegar. Wait 15 minutes and flush with hot (not boiling) water." },
-      { i: "🔧", t: "Open the trap", d: "If still blocked, unscrew the U-shaped trap by hand or with pliers and empty it into the bucket." },
-      { i: "🧽", t: "Clean and refit", d: "Scrub the trap with the old toothbrush, rinse, then screw it back on firmly." },
-      { i: "✅", t: "Test the flow", d: "Run the tap for a minute and check that water drains fast and nothing leaks at the joints." }
-    ],
-    safety: "Never mix drain-cleaning chemicals, and wear gloves and eye protection when working with them.",
-    video: "how to unclog a kitchen sink drain", premium: false
-  },
-  {
-    id: "running-toilet", title: "Running Toilet (Won't Stop Filling)", category: "Plumbing", icon: "🚽",
-    difficulty: "Medium", time: "30 min",
-    keywords: ["toilet", "flush", "cistern", "running", "toilet seat", "wc", "tank", "float"],
-    summary: "A toilet that keeps running usually has a faulty flapper, a bad fill valve or a mis-set float.",
-    causes: ["Worn flapper seal", "Float set too high", "Faulty fill valve", "Tangled chain"],
-    tools: ["Screwdriver", "Sponge", "Adjustable spanner", "Bucket"],
-    materials: ["New flapper", "Fill valve (if needed)", "Towel"],
-    steps: [
-      { i: "🚱", t: "Shut off the supply", d: "Turn the small valve behind the toilet clockwise, then flush to empty the tank." },
-      { i: "👀", t: "Check the chain", d: "Make sure the chain has a little slack and is not caught under the flapper." },
-      { i: "🔽", t: "Adjust the float", d: "Lower the float arm or turn the float screw so the water stops about 2 cm below the overflow tube." },
-      { i: "🔄", t: "Replace the flapper", d: "Unhook the old flapper from its pegs, clip the new one on and reattach the chain." },
-      { i: "🔁", t: "Turn water on and test", d: "Open the supply slowly, let the tank fill and flush twice to confirm it stops by itself." }
-    ],
-    safety: "Wipe up any spilt water straight away to avoid slipping.",
-    video: "how to fix a running toilet", premium: false
-  },
-  {
-    id: "squeaky-door", title: "Squeaky or Loose Door Hinge", category: "Doors & Windows", icon: "🚪",
-    difficulty: "Easy", time: "10–15 min",
-    keywords: ["door", "hinge", "squeak", "creak", "loose", "sliding door", "latch", "swing"],
-    summary: "Noisy or sagging doors are caused by dry hinges or loose screws.",
-    causes: ["Dry hinge pin", "Loose screws", "Stripped screw holes", "Dirt in the hinge"],
-    tools: ["Screwdriver", "Hammer", "Cloth"],
-    materials: ["Lubricant spray or petroleum jelly", "Wooden toothpicks / matchsticks", "Wood glue", "Longer screws"],
-    steps: [
-      { i: "🔎", t: "Find the noisy hinge", d: "Open and close the door slowly and listen to see which hinge makes the sound." },
-      { i: "🔨", t: "Lift the pin", d: "Tap the hinge pin upwards from below with a hammer and screwdriver until you can pull it out." },
-      { i: "🧴", t: "Clean and lubricate", d: "Wipe the pin and apply a thin layer of lubricant or petroleum jelly, then put it back." },
-      { i: "🪛", t: "Tighten screws", d: "Tighten every hinge screw. If a screw spins freely, the hole is stripped." },
-      { i: "🪵", t: "Fix stripped holes", d: "Dip toothpicks in wood glue, push them into the hole, snap off the ends and drive the screw back in." },
-      { i: "✅", t: "Test", d: "Swing the door a few times to check that it is quiet and hangs straight." }
-    ],
-    safety: "Keep fingers clear of the hinge side while the door is moving, and support heavy doors when removing pins.",
-    video: "how to fix a squeaky door hinge", premium: false
-  },
-  {
-    id: "sticking-window", title: "Stuck or Hard-to-Open Window", category: "Doors & Windows", icon: "🪟",
-    difficulty: "Easy", time: "20 min",
-    keywords: ["window", "stuck", "sash", "track", "jammed", "glass", "frame", "slider"],
-    summary: "Windows stick because of dirt in the tracks, old paint or swollen frames.",
-    causes: ["Dirty tracks", "Paint stuck in the gap", "Dry runners", "Swollen frame"],
-    tools: ["Putty knife", "Vacuum or brush", "Soft cloth", "Screwdriver"],
-    materials: ["Silicone lubricant spray", "Candle wax", "Warm soapy water"],
-    steps: [
-      { i: "🧹", t: "Clean the tracks", d: "Vacuum or brush out dust and dead insects, then wipe with warm soapy water." },
-      { i: "🔪", t: "Break the paint seal", d: "Run a putty knife around the edge of the window to cut through any dried paint." },
-      { i: "🕯️", t: "Wax the runners", d: "Rub candle wax along the sides of the frame and the sliding track." },
-      { i: "🧴", t: "Lubricate", d: "Spray silicone lubricant on the tracks and hinges. Avoid oil-based sprays that attract dust." },
-      { i: "✅", t: "Test", d: "Open and close the window several times to spread the lubricant." }
-    ],
-    safety: "Do not lean out of upper-floor windows while working, and wear gloves around old glass.",
-    video: "how to fix a stuck window", premium: false
-  },
-  {
-    id: "torn-screen", title: "Torn Window or Door Screen", category: "Doors & Windows", icon: "🦟",
-    difficulty: "Easy", time: "20 min",
-    keywords: ["screen", "mesh", "window screen", "mosquito", "net", "torn", "hole"],
-    summary: "Small tears in an insect screen can be patched, while large tears need a new mesh.",
-    causes: ["Pet or child damage", "Age and sun", "Sharp objects"],
-    tools: ["Scissors", "Spline roller (or a spoon)", "Flat screwdriver", "Tape measure"],
-    materials: ["Screen patch kit or new mesh", "Replacement spline"],
-    steps: [
-      { i: "📏", t: "Measure the damage", d: "Small holes under 5 cm can take a patch; larger ones need new mesh for the whole frame." },
-      { i: "🩹", t: "Patch small holes", d: "Trim the hole square, place a slightly bigger patch over it and press the adhesive firmly." },
-      { i: "🧰", t: "Remove old spline", d: "For big tears, lift the rubber spline from the frame groove with the screwdriver and peel away the old mesh." },
-      { i: "📐", t: "Lay new mesh", d: "Cut the new mesh 5 cm bigger than the frame and lay it flat over the groove." },
-      { i: "🎞️", t: "Press in the spline", d: "Roll the spline into the groove, working from corner to corner while keeping the mesh tight." },
-      { i: "✂️", t: "Trim", d: "Cut off the extra mesh with scissors along the outside of the spline." }
-    ],
-    safety: "Be careful with scissors and sharp frame edges, and keep the frame flat on a table while working.",
-    video: "how to repair a window screen", premium: true
-  },
-  {
-    id: "wall-hole", title: "Hole or Crack in the Wall", category: "Walls & Paint", icon: "🧱",
-    difficulty: "Medium", time: "1–2 hours (plus drying)",
-    keywords: ["wall", "hole", "crack", "plaster", "drywall", "putty", "nail hole", "ceiling"],
-    summary: "Small holes and cracks in plaster or drywall can be filled, sanded and painted so they disappear.",
-    causes: ["Nails or screws removed", "Door handle impact", "Settling cracks", "Moisture"],
-    tools: ["Putty knife", "Sandpaper (fine)", "Paintbrush or roller", "Dust sheet"],
-    materials: ["Wall filler / putty", "Primer", "Matching paint", "Mesh patch (for bigger holes)"],
-    steps: [
-      { i: "🧹", t: "Prepare the surface", d: "Remove loose bits and dust around the hole, and lay a sheet on the floor." },
-      { i: "🩹", t: "Add a patch (big holes)", d: "For holes larger than a coin, stick a self-adhesive mesh patch over the hole first." },
-      { i: "🔪", t: "Apply filler", d: "Spread filler with the putty knife, pressing it in and leaving it slightly raised." },
-      { i: "⏳", t: "Let it dry", d: "Wait until completely dry — usually a few hours or as the tub says." },
-      { i: "🪵", t: "Sand smooth", d: "Rub gently with fine sandpaper until it is flush with the wall." },
-      { i: "🎨", t: "Prime and paint", d: "Apply primer, let it dry, then paint with two thin coats." }
-    ],
-    safety: "Wear a dust mask while sanding and avoid areas where wires or pipes could be inside the wall.",
-    video: "how to repair a hole in the wall", premium: false
-  },
-  {
-    id: "peeling-paint", title: "Peeling or Bubbling Paint", category: "Walls & Paint", icon: "🎨",
-    difficulty: "Medium", time: "Half a day",
-    keywords: ["paint", "peeling", "bubble", "flaking", "damp", "wall paint", "blister"],
-    summary: "Paint peels when it was applied over dust, grease or damp. Fix the cause before repainting.",
-    causes: ["Damp or moisture", "Poor surface prep", "Cheap paint", "Humidity in bathrooms"],
-    tools: ["Scraper", "Sandpaper", "Brush / roller", "Dust mask"],
-    materials: ["Primer", "Paint", "Filler", "Masking tape"],
-    steps: [
-      { i: "🔍", t: "Find the cause", d: "Check for leaks or damp patches. If the wall is wet, fix the source before painting." },
-      { i: "🔪", t: "Scrape loose paint", d: "Scrape away all the flaking paint until the edges are firmly attached." },
-      { i: "🪵", t: "Sand the edges", d: "Sand the border between old and bare areas so it feels smooth to the touch." },
-      { i: "🩹", t: "Fill uneven spots", d: "Fill any dents with filler, let dry and sand again." },
-      { i: "🧴", t: "Prime", d: "Apply a stain-blocking primer on the bare areas." },
-      { i: "🎨", t: "Repaint", d: "Apply two thin coats of paint, letting each dry fully." }
-    ],
-    safety: "Wear a mask and gloves; paint in houses built before the 1980s may contain lead, so test before sanding.",
-    video: "how to fix peeling paint on wall", premium: true
-  },
-  {
-    id: "wobbly-chair", title: "Wobbly or Loose Chair", category: "Furniture", icon: "🪑",
-    difficulty: "Easy", time: "20 min",
-    keywords: ["chair", "wobbly", "loose", "folding chair", "rocking chair", "barber chair", "throne", "stool", "table", "leg", "bench", "park bench", "dining table"],
-    summary: "Most wobbles come from loose screws or joints, or one leg being slightly shorter.",
-    causes: ["Loose screws or bolts", "Dried-out glue in joints", "Uneven legs", "Uneven floor"],
-    tools: ["Screwdriver or Allen key", "Rubber mallet", "Clamps (or strong rope)", "Sandpaper"],
-    materials: ["Wood glue", "Felt pads / furniture glides", "Cardboard shims"],
-    steps: [
-      { i: "🪑", t: "Find the wobble", d: "Turn the chair upside down and see which joint moves or which leg is shorter." },
-      { i: "🪛", t: "Tighten hardware", d: "Tighten all screws and bolts. Replace any that are stripped." },
-      { i: "🧴", t: "Re-glue loose joints", d: "Pull the joint apart gently, scrape off old glue, add fresh wood glue and press back together." },
-      { i: "🗜️", t: "Clamp and wait", d: "Clamp or tie the joint tightly and leave for the time on the glue bottle (usually 12–24 h)." },
-      { i: "📏", t: "Level the legs", d: "If one leg is short, glue a felt pad or sand the other legs a little to match." }
-    ],
-    safety: "Do not sit on the chair until the glue has fully cured, and wear gloves when sanding.",
-    video: "how to fix a wobbly chair", premium: false
-  },
-  {
-    id: "loose-handle", title: "Loose Cabinet / Drawer Handle", category: "Furniture", icon: "🗄️",
-    difficulty: "Easy", time: "10 min",
-    keywords: ["handle", "knob", "drawer", "cabinet", "cupboard", "wardrobe", "chiffonier", "file cabinet", "loose screw"],
-    summary: "Handles loosen with daily use as the screw slowly works free or the hole widens.",
-    causes: ["Loose screw", "Stripped hole", "Handle too long for the screw"],
-    tools: ["Screwdriver"],
-    materials: ["Wooden toothpicks", "Wood glue", "Replacement screw", "Washer"],
-    steps: [
-      { i: "🪛", t: "Tighten the screw", d: "From inside the drawer, tighten the screw by hand. This fixes most cases." },
-      { i: "🪵", t: "Check the hole", d: "If the screw keeps spinning, the hole is stripped." },
-      { i: "🧴", t: "Fill the hole", d: "Dip 2–3 toothpicks in glue, push them into the hole and break off the extra." },
-      { i: "⏳", t: "Wait", d: "Let the glue dry for about 30 minutes." },
-      { i: "✅", t: "Refit the handle", d: "Drive the screw in again. Add a washer if it is still loose." }
-    ],
-    safety: "Keep your fingers away from the drawer edges while tightening.",
-    video: "how to fix a loose cabinet handle", premium: false
-  },
-  {
-    id: "flat-bike-tyre", title: "Flat Bicycle Tyre", category: "Bicycle", icon: "🚲",
-    difficulty: "Medium", time: "30 min",
-    keywords: ["bicycle", "bike", "tyre", "tire", "flat", "puncture", "mountain bike", "bicycle-built-for-two", "wheel", "tube"],
-    summary: "Most flat tyres are a small puncture in the inner tube, which can be patched or replaced.",
-    causes: ["Nail or thorn puncture", "Valve problem", "Pinched tube", "Worn tyre"],
-    tools: ["Tyre levers", "Pump", "Bucket of water", "Wrench (if bolted wheel)"],
-    materials: ["Patch kit or new inner tube", "Chalk or pen"],
-    steps: [
-      { i: "🛞", t: "Remove the wheel", d: "Flip the bike over or lift the end, open the quick-release or undo the nuts and take the wheel off." },
-      { i: "🔧", t: "Lever the tyre off", d: "Let out any air, slide levers under the tyre edge and pop one side off the rim." },
-      { i: "🫧", t: "Find the hole", d: "Pump the tube up a little and hold it in water — bubbles show the puncture. Mark it." },
-      { i: "🔍", t: "Check the tyre", d: "Run your fingers inside the tyre to find the thorn or nail and remove it." },
-      { i: "🩹", t: "Patch or replace", d: "Roughen the area, apply glue, wait until tacky, then press on the patch. Or fit a new tube." },
-      { i: "🔁", t: "Refit and inflate", d: "Tuck the tube in, push the tyre back on the rim, inflate to the pressure printed on the tyre side." }
-    ],
-    safety: "Wear gloves, work somewhere flat and make sure the bike is stable before taking the wheel off.",
-    video: "how to fix a flat bike tire", premium: false
-  },
-  {
-    id: "shower-head", title: "Low Pressure Shower Head", category: "Plumbing", icon: "🚿",
-    difficulty: "Easy", time: "30 min (+ soak)",
-    keywords: ["shower", "shower head", "shower curtain", "limescale", "pressure", "nozzle", "spray"],
-    summary: "Weak or uneven spray is nearly always mineral build-up blocking the nozzles.",
-    causes: ["Limescale in nozzles", "Blocked filter screen", "Kinked hose"],
-    tools: ["Adjustable spanner", "Old toothbrush", "Plastic bag + rubber band"],
-    materials: ["White vinegar", "PTFE tape", "Soft cloth"],
-    steps: [
-      { i: "🔧", t: "Unscrew the head", d: "Turn it anticlockwise by hand, or with a cloth-wrapped spanner if tight." },
-      { i: "🫙", t: "Soak in vinegar", d: "Place the head in a bowl of vinegar (or tie a bag of vinegar around a fixed head) for 1–2 hours." },
-      { i: "🪥", t: "Scrub the nozzles", d: "Use the toothbrush to scrub the rubber nozzles and a pin to clear stubborn holes." },
-      { i: "🧼", t: "Rinse and check the filter", d: "Rinse well and clean the small mesh filter in the neck." },
-      { i: "🧵", t: "Refit with tape", d: "Wrap fresh PTFE tape on the shower arm threads and screw the head back on." }
-    ],
-    safety: "Make sure the floor is not slippery and never use the shower while the head is removed and the water is hot.",
-    video: "how to clean a clogged shower head", premium: true
-  },
-  {
-    id: "stuck-zipper", title: "Stuck or Broken Zipper", category: "Clothing", icon: "🧥",
-    difficulty: "Easy", time: "10–15 min",
-    keywords: ["zipper", "zip", "jacket", "bag", "backpack", "stuck", "teeth", "clothing", "jeans", "safety pin", "buckle"],
-    summary: "A zipper usually jams on fabric or loses teeth alignment — often fixable in minutes.",
-    causes: ["Fabric caught in teeth", "Dirt or dryness", "Spread-out slider", "Missing teeth"],
-    tools: ["Pliers", "Needle", "Pencil"],
-    materials: ["Candle wax, soap or graphite pencil", "Replacement zipper slider"],
-    steps: [
-      { i: "🧶", t: "Free the fabric", d: "Gently pull the fabric away from the teeth with a needle while wiggling the slider backwards." },
-      { i: "✏️", t: "Lubricate", d: "Rub a graphite pencil, soap or candle wax along the teeth." },
-      { i: "🔧", t: "Squeeze a loose slider", d: "If the zip splits behind the slider, gently squeeze the sides of the slider together with pliers." },
-      { i: "🧵", t: "Replace the slider", d: "If it is worn out, remove the bottom stop and fit a new slider of the same size." },
-      { i: "✅", t: "Test", d: "Move the zipper up and down slowly a few times." }
-    ],
-    safety: "Be careful with needles, and do not force a jammed zipper which can tear the cloth.",
-    video: "how to fix a stuck zipper", premium: false
-  },
-  {
-    id: "loose-button", title: "Missing or Loose Button", category: "Clothing", icon: "🧵",
-    difficulty: "Easy", time: "10 min",
-    keywords: ["button", "sew", "shirt", "thread", "needle", "loose button", "clothes", "cloth"],
-    summary: "A basic sewing job that every student should learn.",
-    causes: ["Worn thread", "Heavy use", "Snagged fabric"],
-    tools: ["Needle", "Scissors"],
-    materials: ["Matching thread", "Button", "Toothpick (spacer)"],
-    steps: [
-      { i: "🧵", t: "Thread the needle", d: "Use about 50 cm of doubled thread and tie a knot at the end." },
-      { i: "📍", t: "Mark the spot", d: "Hold the button where the old stitches were." },
-      { i: "🪡", t: "Sew through the holes", d: "Pass the needle up and down through each hole 6–8 times, placing a toothpick on top to leave space." },
-      { i: "🌀", t: "Make the shank", d: "Remove the toothpick, pull the button up and wrap thread around the stitches under it." },
-      { i: "🔒", t: "Finish", d: "Knot the thread at the back, cut the extra and check that the button is firm." }
-    ],
-    safety: "Keep the needle away from children and store it in a safe place.",
-    video: "how to sew a button by hand", premium: false
-  }
-];
+/* give up after 15 seconds instead of leaving a button spinning forever */
+const timedFetch = (url, options = {}) => {
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 15000);
+  return fetch(url, { ...options, signal: stop.signal }).finally(() => clearTimeout(timer));
+};
+const sb = window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { fetch: timedFetch } })
+  : null;
+const log = (...args) => console.log("[FixIt]", ...args);
+
+/* Repair guides are loaded from the "guides" table (see loadGuides). */
+let GUIDES = [], guidesError = "";
 
 /* Terms that mean the repair could involve electricity or gas.
    FixIt does NOT give guides for these – users are told to call a specialist. */
@@ -285,15 +36,14 @@ const HELPER_TYPES = {
   plumber: "🚰 Plumber", carpenter: "🪚 Carpenter", handyman: "🛠️ General repair"
 };
 
-const CATEGORIES = ["All", ...Array.from(new Set(GUIDES.map(g => g.category)))];
+let CATEGORIES = ["All"];
 
 
 /* =========================================================
    FixIt – script.js  (single-page app, no framework)
    Sections: 1) Core  2) Router  3) Views
-   DATABASE: run "python server.py" to store data in SQLite.
-   If index.html is opened without the server, data is kept in the
-   browser (localStorage) so the demo still works.
+   DATABASE: Supabase (accounts, guides, favourites, history,
+   progress, scan limit, contacts and test payments).
    ========================================================= */
 
 /* ===================== 1) CORE ===================== */
@@ -305,78 +55,117 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const today = () => new Date().toLocaleDateString("en-CA");   // local YYYY-MM-DD
 
-/* ---------- DB: SQLite through server.py, else localStorage ---------- */
-let SERVER = false, ME = null, STRIPE_ON = false, HELPER_LIST = [];
-async function api(path, body) {
-  try {
-    const r = await fetch("/api/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
-    const out = await r.json();
-    return r.ok ? { ok: true, ...out } : { ok: false, error: out.error };
-  } catch (e) { return { ok: false, error: "Cannot reach the server." }; }
-}
-const setMe = s => { if (s.helpers) HELPER_LIST = s.helpers; ME = s.user ? { user: s.user, data: s.data } : null; };
-async function connectServer() {
-  if (!location.protocol.startsWith("http")) return;
-  try {
-    const r = await fetch("/api/me"); if (!r.ok) return;
-    const s = await r.json(); SERVER = true; STRIPE_ON = s.stripe; setMe(s);
-  } catch (e) { }
-}
-let saving = Promise.resolve();   // saves are sent one after another, in order
-const read = (k, d) => { try { const v = localStorage.getItem(PREFIX + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
-const write = (k, v) => { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); return true; } catch (e) { return false; } };
-const users = () => read("users", {});
-const currentUser = () => { if (SERVER) return ME?.user || null; const e = read("session", null); return e ? users()[e] || null : null; };
-const defaultData = () => ({ favs: [], history: [], scans: { date: today(), count: 0 } });
-const getData = () => { if (SERVER) return structuredClone(ME?.data || defaultData()); const u = currentUser(); return u ? { ...defaultData(), ...read("data_" + u.email, {}) } : defaultData(); };
-const saveData = d => {
-  if (SERVER) { if (!ME) return false; ME.data = d; saving = saving.then(() => api("data", d)).then(r => { if (!r.ok) toast("Could not save: " + r.error, "warn"); }); return true; }
-  const u = currentUser(); return u ? write("data_" + u.email, d) : false;
-};
+/* ---------- database helpers ---------- */
+let ME = null, HELPER_LIST = [];
+const defaultData = () => ({ favs: [], history: [], scans: { date: today(), count: 0 }, progress: {} });
+let DATA = defaultData();
 
-/* ---------- accounts (password = SHA-256 + salt) ---------- */
-async function hashPw(password, salt) {
-  const text = salt + password;
-  try {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
-  } catch (e) { let h = 5381; for (const ch of text) h = ((h << 5) + h + ch.charCodeAt(0)) | 0; return "f" + h; }
+/* run a Supabase query: return the data, or log and throw the error */
+async function run(query, what) {
+  const { data, error } = await query;
+  if (error) { console.error("[FixIt] " + what + " failed:", error); throw error; }
+  log(what + " ✓");
+  return data;
 }
-const newSalt = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+function friendly(error) {
+  const m = error?.message || String(error);
+  if (/failed to fetch|networkerror|abort|load failed/i.test(m)) return "Cannot reach the database. Check your internet and try again.";
+  if (/invalid login credentials/i.test(m)) return "Wrong email or password.";
+  if (/email not confirmed/i.test(m)) return "Please open the confirmation link we emailed you, then log in.";
+  if (/already registered/i.test(m)) return "An account with this email already exists.";
+  if (/rate limit/i.test(m)) return "Too many attempts. Please wait a few minutes and try again.";
+  return m;
+}
+/* show a loading state on a button and block double clicks while saving */
+async function busy(btn, label, work) {
+  if (btn.disabled) return;
+  const old = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = (btn.classList.contains("btn-primary") ? '<span class="spinner"></span> ' : "") + label;
+  try { return await work(); }
+  finally { btn.disabled = false; btn.innerHTML = old; }
+}
 
+/* ---------- loading data ---------- */
+async function loadGuides() {
+  try {
+    const rows = await run(sb.from("guides").select("*").order("sort_order"), "Load guides");
+    GUIDES = rows.map(r => ({ ...r, video: r.video_query, premium: r.is_premium }));
+    CATEGORIES = ["All", ...new Set(GUIDES.map(g => g.category))];
+    guidesError = GUIDES.length ? "" : "No guides were found in the database.";
+  } catch (e) { guidesError = friendly(e); }
+}
+const mapHistory = h => ({ id: h.id, guideId: h.guide_id, date: h.created_at, note: h.note, thumb: h.thumb, confidence: h.confidence, via: h.via });
+async function loadContacts() {
+  HELPER_LIST = await run(sb.from("contacts").select("*").order("created_at"), "Load contacts");
+}
+async function loadUser() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { ME = null; DATA = defaultData(); return; }
+  const id = session.user.id;
+  const [profile, favs, history, scans, progress] = await Promise.all([
+    run(sb.from("profiles").select("*").eq("id", id).maybeSingle(), "Load profile"),
+    run(sb.from("favourites").select("guide_id").eq("user_id", id).order("created_at"), "Load favourites"),
+    run(sb.from("repair_history").select("*").eq("user_id", id).order("created_at", { ascending: false }).limit(30), "Load history"),
+    run(sb.from("scan_usage").select("scan_date,count").eq("user_id", id).eq("scan_date", today()).maybeSingle(), "Load scan count"),
+    run(sb.from("guide_progress").select("guide_id,done_steps").eq("user_id", id), "Load progress")
+  ]);
+  if (!profile) { await sb.auth.signOut({ scope: "local" }); ME = null; DATA = defaultData(); return; }
+  ME = profile;
+  DATA = {
+    favs: favs.map(f => f.guide_id),
+    history: history.map(mapHistory),
+    scans: { date: today(), count: scans?.count || 0 },
+    progress: Object.fromEntries(progress.map(p => [p.guide_id, p.done_steps]))
+  };
+  if (ME.theme) setTheme(ME.theme);
+}
+const currentUser = () => ME && { name: ME.name, email: ME.email, plan: ME.plan, created: ME.created_at };
+const getData = () => DATA;
+
+/* ---------- accounts (Supabase Auth stores passwords securely) ---------- */
 async function signup(name, email, password) {
-  if (SERVER) { const r = await api("signup", { name, email, password }); if (r.ok) setMe(r); return r; }
-  email = email.trim().toLowerCase();
-  const all = users();
-  if (all[email]) return { ok: false, error: "An account with this email already exists." };
-  const salt = newSalt();
-  all[email] = { name: name.trim(), email, salt, hash: await hashPw(password, salt), plan: "free", created: new Date().toISOString() };
-  write("users", all); write("session", email);
-  return { ok: true };
+  try {
+    const { data, error } = await sb.auth.signUp({
+      email: email.trim().toLowerCase(), password,
+      options: { data: { name: name.trim() }, emailRedirectTo: location.origin + location.pathname }
+    });
+    if (error) throw error;
+    if (data.user && data.user.identities?.length === 0) return { ok: false, error: "An account with this email already exists." };
+    if (!data.session) return { ok: true, confirm: true };   // "Confirm email" is switched on in Supabase
+    await loadUser();
+    return { ok: true };
+  } catch (e) { console.error("[FixIt] Sign up failed:", e); return { ok: false, error: friendly(e) }; }
 }
 async function login(email, password) {
-  if (SERVER) { const r = await api("login", { email, password }); if (r.ok) setMe(r); return r; }
-  email = email.trim().toLowerCase();
-  const u = users()[email];
-  if (!u || u.hash !== await hashPw(password, u.salt)) return { ok: false, error: "Wrong email or password." };
-  write("session", email);
-  return { ok: true };
+  try {
+    const { error } = await sb.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+    if (error) throw error;
+    await loadUser();
+    return { ok: true };
+  } catch (e) { console.error("[FixIt] Log in failed:", e); return { ok: false, error: friendly(e) }; }
 }
-async function logout() { if (SERVER) { await saving; await api("logout"); ME = null; } try { localStorage.removeItem(PREFIX + "session"); } catch (e) { } go("/"); route(); }
-async function updateUser(patch) {
-  const u = currentUser(); if (!u) return;
-  if (SERVER) {
+function forgetUser() { ME = null; DATA = defaultData(); }
+async function logout() {
+  try {
     await saving;
-    const r = patch.name ? await api("name", { name: patch.name }) : await api(patch.plan === "premium" ? "pay" : "cancel", { plan: patch.premiumPlan });
-    if (!r.ok) throw new Error(r.error);
-    if (r.user) setMe(r);
-    return;
-  } const all = users(); all[u.email] = { ...u, ...patch }; write("users", all); }
+    const { error } = await sb.auth.signOut();
+    if (error) throw error;
+    forgetUser(); go("/"); route(); toast("You are logged out");
+  } catch (e) { console.error("[FixIt] Log out failed:", e); toast(friendly(e), "warn"); }
+}
+async function updateUser(patch) {
+  if (!ME) return;
+  if (patch.name) await run(sb.from("profiles").update({ name: patch.name }).eq("id", ME.id).select().single(), "Save name");
+  else if (patch.plan === "premium") await run(sb.rpc("upgrade_to_premium", { p_plan: patch.premiumPlan }), "Activate Premium");
+  else await run(sb.rpc("cancel_premium"), "Cancel Premium");
+  ME = await run(sb.from("profiles").select("*").eq("id", ME.id).single(), "Refresh profile");
+}
 async function deleteAccount() {
-  const u = currentUser(); if (!u) return;
-  if (SERVER) { await saving; await api("delete"); ME = null; return; }
-  const all = users(); delete all[u.email]; write("users", all);
-  try { localStorage.removeItem(PREFIX + "data_" + u.email); localStorage.removeItem(PREFIX + "session"); } catch (e) { }
+  await saving;
+  await run(sb.rpc("delete_my_account"), "Delete account");
+  await sb.auth.signOut({ scope: "local" });
+  forgetUser();
 }
 
 /* ---------- plan, scans, favourites, history ---------- */
@@ -386,17 +175,29 @@ function scansLeft() {
   const d = getData();
   return d.scans.date !== today() ? FREE_DAILY_SCANS : Math.max(0, FREE_DAILY_SCANS - d.scans.count);
 }
-function useScan() { const d = getData(); if (d.scans.date !== today()) d.scans = { date: today(), count: 0 }; d.scans.count++; saveData(d); }
-const isFav = id => getData().favs.includes(id);
-function toggleFav(id) {
-  const d = getData();
-  d.favs = d.favs.includes(id) ? d.favs.filter(x => x !== id) : [...d.favs, id];
-  saveData(d); return d.favs.includes(id);
+/* the database counts the scan and refuses a 4th free one */
+async function useScan() {
+  const count = await run(sb.rpc("use_scan", { p_day: today() }), "Count photo scan");
+  DATA.scans = { date: today(), count };
 }
-function addHistory(entry) {
-  const d = getData();
-  d.history = [entry, ...d.history].slice(0, 30);
-  if (!saveData(d)) { d.history = d.history.map(h => ({ ...h, thumb: "" })); saveData(d); }
+const isFav = id => getData().favs.includes(id);
+async function toggleFav(id) {
+  if (isFav(id)) {
+    await run(sb.from("favourites").delete().eq("user_id", ME.id).eq("guide_id", id), "Remove favourite");
+    DATA.favs = DATA.favs.filter(x => x !== id);
+    return false;
+  }
+  const { error } = await sb.from("favourites").insert({ guide_id: id });
+  if (error && error.code !== "23505") { console.error("[FixIt] Save favourite failed:", error); throw error; }   // 23505 = already saved
+  log("Save favourite ✓");
+  DATA.favs = [...DATA.favs, id];
+  return true;
+}
+async function addHistory(entry) {
+  const row = await run(sb.from("repair_history").insert({
+    guide_id: entry.guideId, note: entry.note, thumb: entry.thumb, confidence: entry.confidence, via: entry.via
+  }).select().single(), "Save repair to history");
+  DATA.history = [mapHistory(row), ...DATA.history].slice(0, 30);
 }
 
 /* ---------- theme (dark mode) ---------- */
@@ -406,6 +207,15 @@ function setTheme(t) {
   try { localStorage.setItem(PREFIX + "theme", t); } catch (e) { }
   const b = $("#theme-toggle"); if (b) { b.textContent = t === "dark" ? "☀️" : "🌙"; b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode"); }
   const s = $("#setting-dark"); if (s) s.checked = t === "dark";
+}
+
+async function chooseTheme(t) {
+  setTheme(t);
+  if (!ME) return;
+  try {
+    await run(sb.from("profiles").update({ theme: t }).eq("id", ME.id), "Save theme");
+    ME.theme = t;
+  } catch (e) { toast("Theme changed here, but not saved to your account.", "warn"); }
 }
 
 /* ---------- toast ---------- */
@@ -585,8 +395,8 @@ function findUnfixable(text, labels = []) {
 }
 
 /* ---------- contact cards ---------- */
-const getHelpers = () => SERVER ? HELPER_LIST : read("helpers", []);
-const isAdmin = () => !!currentUser() && (SERVER ? !!currentUser().admin : Object.keys(users())[0] === currentUser().email);
+const getHelpers = () => HELPER_LIST;
+const isAdmin = () => !!ME?.is_admin;   // Supabase rules enforce this too
 
 function contactCard(h, editable) {
   const type = HELPER_TYPES[h.type] || HELPER_TYPES.handyman;
@@ -632,6 +442,7 @@ const confidence = s => Math.min(94, Math.round(38 + s * 6));
 $("#analyze").addEventListener("click", async () => {
   if (!photoFile) return;
   const res = $("#results");
+  if (!GUIDES.length) return toast(guidesError || "Guides are still loading.", "warn");
   if (scansLeft() <= 0) {
     toast("You used all free scans for today.", "warn");
     res.hidden = false;
@@ -645,8 +456,13 @@ $("#analyze").addEventListener("click", async () => {
   if (!img.complete) await new Promise(r => img.onload = r);
   photoThumb = makeThumb(img);
   const { labels, usedModel } = await getLabels(img);
-  btn.disabled = false; btn.textContent = "🔍 Analyse photo";
-  useScan(); showQuota();
+  try { await useScan(); }
+  catch (e) {
+    res.innerHTML = `<div class="notice warn"><b>${esc(friendly(e))}</b></div>`;
+    return;
+  }
+  finally { btn.disabled = false; btn.textContent = "🔍 Analyse photo"; }
+  showQuota();
   if (isDanger(note + " " + labels.map(l => l.name).join(" "))) return showDanger();
   const lost = findUnfixable(note) || findUnfixable(photoFile.name, labels);
   if (lost) { res.innerHTML = cannotFix(lost); return; }
@@ -695,11 +511,17 @@ function showResults(matches, labels, usedModel) {
     ${helperCards(["handyman"])}`;
 }
 
-document.addEventListener("click", e => {
+document.addEventListener("click", async e => {
   const pick = e.target.closest("[data-pick]");
   if (pick) {
-    addHistory({ id: Date.now().toString(36), guideId: pick.dataset.pick, date: new Date().toISOString(), note: $("#note").value.trim(), thumb: photoThumb, confidence: +pick.dataset.conf, via: "photo" });
-    go("/guide/" + pick.dataset.pick);
+    const guideId = pick.dataset.pick;
+    await busy(pick, "Saving…", async () => {
+      try {
+        await addHistory({ guideId, note: $("#note").value.trim(), thumb: photoThumb, confidence: +pick.dataset.conf, via: "photo" });
+        toast("Saved to your repair history");
+      } catch (ex) { toast("Could not save to history: " + friendly(ex), "warn"); }
+      go("/guide/" + guideId);
+    });
   }
   const g = e.target.closest("[data-goto]");
   if (g) { selectTab("view-repair", g.dataset.goto); $("#q").focus(); }
@@ -742,6 +564,11 @@ function renderChips() {
   $("#chips").innerHTML = CATEGORIES.map(c => `<button class="chip ${c === gCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 }
 function renderGrid() {
+  if (guidesError) {
+    $("#count").textContent = "";
+    $("#grid").innerHTML = `<div style="grid-column:1/-1" class="notice warn"><b>Could not load the guides.</b> ${esc(guidesError)} Please reload the page.</div>`;
+    return;
+  }
   const lost = findUnfixable(gQ);
   const list = lost ? [] : GUIDES.filter(g => {
     if (gCat !== "All" && g.category !== gCat) return false;
@@ -761,8 +588,21 @@ INIT.guides = (_, params) => {
 /* ---------- Single guide ---------- */
 let curGuide = null;
 const progKey = id => "progress_" + id;
-const getProgress = () => { try { return JSON.parse(sessionStorage.getItem(progKey(curGuide.id))) || []; } catch (e) { return []; } };
-const setProgress = a => { try { sessionStorage.setItem(progKey(curGuide.id), JSON.stringify(a)); } catch (e) { } };
+/* logged in: saved in Supabase. Guests: kept only for this browser tab. */
+const getProgress = () => {
+  if (ME) return DATA.progress[curGuide.id] || [];
+  try { return JSON.parse(sessionStorage.getItem(progKey(curGuide.id))) || []; } catch (e) { return []; }
+};
+let saving = Promise.resolve();   // saves are sent one after another, in order
+const setProgress = a => {
+  const id = curGuide.id;
+  if (!ME) { try { sessionStorage.setItem(progKey(id), JSON.stringify(a)); } catch (e) { } return; }
+  DATA.progress[id] = a;
+  saving = saving
+    .then(() => run(sb.from("guide_progress").upsert({ guide_id: id, done_steps: a }, { onConflict: "user_id,guide_id" }), "Save progress"))
+    .catch(e => toast("Could not save your progress: " + friendly(e), "warn"));
+};
+
 const guideLocked = () => curGuide.premium && !isPremium();
 const FREE_STEPS = 2;
 
@@ -837,30 +677,36 @@ $("#guide").addEventListener("change", e => {
   setProgress(p); c.closest(".step").classList.toggle("done", c.checked); updateProgress();
   if (!guideLocked() && p.length === curGuide.steps.length) toast("🎉 All steps done. Nice repair!");
 });
+async function handleFav(btn, id) {
+  if (!currentUser()) { toast("Please log in to save guides.", "warn"); return setTimeout(() => go("/login?next=" + encodeURIComponent(curPath())), 900); }
+  if (btn.disabled) return;
+  btn.disabled = true;
+  try {
+    const on = await toggleFav(id);
+    if (btn.id === "fav-btn") btn.textContent = on ? "♥ Saved" : "♡ Save guide";
+    else { btn.classList.toggle("on", on); btn.textContent = on ? "♥" : "♡"; }
+    toast(on ? "Saved to your favourites" : "Removed from favourites");
+    if (curView === "profile") { renderFavs(); renderProfileHead(); }
+  } catch (e) { toast("Could not save: " + friendly(e), "warn"); }
+  finally { btn.disabled = false; }
+}
 $("#guide").addEventListener("click", e => {
   if (e.target.closest("#print-btn")) window.print();
-  if (e.target.closest("#fav-btn")) {
-    if (!currentUser()) { toast("Please log in to save guides.", "warn"); return setTimeout(() => go("/login?next=" + encodeURIComponent(curPath())), 900); }
-    const on = toggleFav(curGuide.id);
-    $("#fav-btn").textContent = on ? "♥ Saved" : "♡ Save guide";
-    toast(on ? "Saved to your favourites" : "Removed from favourites");
-  }
+  const fav = e.target.closest("#fav-btn");
+  if (fav) handleFav(fav, curGuide.id);
 });
+
 INIT.guide = id => {
   curGuide = GUIDES.find(x => x.id === id);
-  if (!curGuide) { $("#guide").innerHTML = `<div class="notice warn" style="margin-top:2rem"><b>Guide not found.</b> <a href="#/guides">Browse all guides →</a></div>`; return; }
+  if (!curGuide) { $("#guide").innerHTML = `<div class="notice warn" style="margin-top:2rem"><b>${guidesError ? "Could not load the guide. " + esc(guidesError) : "Guide not found."}</b> <a href="#/guides">Browse all guides →</a></div>`; return; }
   document.title = curGuide.title + " – FixIt";
   renderGuide();
 };
 
 /* ---------- Favourite hearts (all pages) ---------- */
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-fav]"); if (!b) return;
-  if (!currentUser()) { toast("Please log in to save guides.", "warn"); return setTimeout(() => go("/login?next=" + encodeURIComponent(curPath())), 900); }
-  const on = toggleFav(b.dataset.fav);
-  b.classList.toggle("on", on); b.textContent = on ? "♥" : "♡";
-  toast(on ? "Saved to your favourites" : "Removed from favourites");
-  if (curView === "profile") setTimeout(() => { renderFavs(); renderProfileHead(); }, 50);
+  const b = e.target.closest("[data-fav]");
+  if (b) handleFav(b, b.dataset.fav);
 });
 
 /* ---------- Login / Sign up ---------- */
@@ -880,9 +726,14 @@ $$(".toggle-pw").forEach(b => b.addEventListener("click", () => {
 $("#login-form").addEventListener("submit", async e => {
   e.preventDefault();
   const err = $("#login-err"); err.textContent = "";
-  const r = await login($("#login-email").value, $("#login-pass").value);
-  if (!r.ok) return err.textContent = r.error;
-  go(nextPath); route();
+  const email = $("#login-email").value, pass = $("#login-pass").value;
+  if (!email.trim() || !pass) return err.textContent = "Enter your email and password.";
+  await busy($("#login-form [type=submit]"), "Logging in…", async () => {
+    const r = await login(email, pass);
+    if (!r.ok) return err.textContent = r.error;
+    e.target.reset(); toast("Welcome back!");
+    go(nextPath); route();
+  });
 });
 $("#signup-form").addEventListener("submit", async e => {
   e.preventDefault();
@@ -892,10 +743,16 @@ $("#signup-form").addEventListener("submit", async e => {
   if (!/^\S+@\S+\.\S+$/.test(email)) return err.textContent = "Please enter a valid email.";
   if (p1.length < 6) return err.textContent = "Password must be at least 6 characters.";
   if (p1 !== p2) return err.textContent = "Passwords do not match.";
-  const r = await signup(name, email, p1);
-  if (!r.ok) return err.textContent = r.error;
-  go(nextPath); route();
+  await busy($("#signup-form [type=submit]"), "Creating account…", async () => {
+    const r = await signup(name, email, p1);
+    if (!r.ok) return err.textContent = r.error;
+    e.target.reset();
+    if (r.confirm) { showAuthTab("login"); return toast("Account created. Check your email to confirm it, then log in."); }
+    toast("Account created!");
+    go(nextPath); route();
+  });
 });
+
 INIT.login = (_, params) => {
   const n = params.get("next");
   nextPath = n && /^\/[\w\-\/?=&%.]*$/.test(n) ? n : "/repair";
@@ -927,7 +784,7 @@ function renderHistory() {
     const g = GUIDES.find(x => x.id === h.guideId); if (!g) return "";
     return `
       <div class="card hist">
-        ${h.thumb ? `<img src="${h.thumb}" alt="Uploaded photo">` : `<div class="gc-icon">${g.icon}</div>`}
+        ${h.thumb ? `<img src="${esc(h.thumb)}" alt="Uploaded photo">` : `<div class="gc-icon">${g.icon}</div>`}
         <div class="hist-body">
           <h3><a href="#/guide/${g.id}">${esc(g.title)}</a></h3>
           <p class="muted small">${new Date(h.date).toLocaleString()} · ${h.via === "photo" ? "Photo scan, " + h.confidence + "% match" : "Search"}</p>
@@ -943,40 +800,65 @@ function renderPlanBox() {
     : `<p>You are on the <b>Free</b> plan.</p><a class="btn btn-primary btn-sm" href="#/premium">Upgrade to Premium</a>`;
 }
 bindTabs("view-profile");
-$("#history").addEventListener("click", e => {
-  const b = e.target.closest("[data-del]"); if (!b) return;
-  const d = getData(); d.history = d.history.filter(h => h.id !== b.dataset.del); saveData(d);
-  renderHistory(); renderProfileHead();
+$("#history").addEventListener("click", async e => {
+  const b = e.target.closest("[data-del]"); if (!b || b.disabled) return;
+  b.disabled = true;
+  try {
+    await run(sb.from("repair_history").delete().eq("id", b.dataset.del), "Delete history entry");
+    DATA.history = DATA.history.filter(h => h.id !== b.dataset.del);
+    renderHistory(); renderProfileHead(); toast("Entry deleted");
+  } catch (ex) { b.disabled = false; toast("Could not delete: " + friendly(ex), "warn"); }
 });
-$("#clear-history").addEventListener("click", () => {
-  if (!confirm("Delete your whole repair history?")) return;
-  const d = getData(); d.history = []; saveData(d); renderHistory(); renderProfileHead(); toast("History cleared");
+$("#clear-history").addEventListener("click", async e => {
+  if (!ME || !confirm("Delete your whole repair history?")) return;
+  await busy(e.target, "Clearing…", async () => {
+    try {
+      await run(sb.from("repair_history").delete().eq("user_id", ME.id), "Clear history");
+      DATA.history = []; renderHistory(); renderProfileHead(); toast("History cleared");
+    } catch (ex) { toast("Could not clear history: " + friendly(ex), "warn"); }
+  });
 });
 $("#name-form").addEventListener("submit", async e => {
   e.preventDefault();
   const n = $("#set-name").value.trim(); if (n.length < 2) return toast("Please enter a name.", "warn");
-  await updateUser({ name: n }); renderProfileHead(); updateChrome("profile"); toast("Name updated");
+  await busy($("#name-form [type=submit]"), "Saving…", async () => {
+    try { await updateUser({ name: n }); renderProfileHead(); updateChrome("profile"); toast("Name updated"); }
+    catch (ex) { toast("Could not save: " + friendly(ex), "warn"); }
+  });
 });
-$("#setting-dark").addEventListener("change", e => setTheme(e.target.checked ? "dark" : "light"));
+$("#setting-dark").addEventListener("change", e => chooseTheme(e.target.checked ? "dark" : "light"));
 $("#plan-box").addEventListener("click", async e => {
-  if (e.target.id === "cancel-plan" && confirm("Cancel your Premium plan?")) { await updateUser({ plan: "free" }); renderPlanBox(); renderProfileHead(); updateChrome("profile"); toast("Premium cancelled"); }
+  if (e.target.id !== "cancel-plan" || !confirm("Cancel your Premium plan?")) return;
+  await busy(e.target, "Cancelling…", async () => {
+    try { await updateUser({ plan: "free" }); renderPlanBox(); renderProfileHead(); updateChrome("profile"); toast("Premium cancelled"); }
+    catch (ex) { toast("Could not cancel: " + friendly(ex), "warn"); }
+  });
 });
-$("#logout").addEventListener("click", logout);
-$("#delete-account").addEventListener("click", async () => {
-  if (confirm("Delete your account and all saved data? This cannot be undone.")) { await deleteAccount(); go("/"); route(); }
+$("#logout").addEventListener("click", e => busy(e.target, "Logging out…", logout));
+$("#delete-account").addEventListener("click", async e => {
+  if (!confirm("Delete your account and all saved data? This cannot be undone.")) return;
+  await busy(e.target, "Deleting…", async () => {
+    try { await deleteAccount(); go("/"); route(); toast("Your account was deleted"); }
+    catch (ex) { toast("Could not delete the account: " + friendly(ex), "warn"); }
+  });
 });
+const paintProfile = () => { renderProfileHead(); renderFavs(); renderHistory(); renderPlanBox(); };
 INIT.profile = () => {
   if (!requireLogin()) return;
   $("#set-name").value = currentUser().name;
   $("#setting-dark").checked = getTheme() === "dark";
   selectTab("view-profile", "favs-tab");
-  renderProfileHead(); renderFavs(); renderHistory(); renderPlanBox();
+  paintProfile();
+  // fetch the latest data (it may have changed on another device)
+  loadUser().then(() => { if (curView === "profile" && ME) paintProfile(); })
+    .catch(e => toast("Could not refresh your profile: " + friendly(e), "warn"));
 };
 
 /* ---------- Premium + TEST-MODE payment ----------
    No real money is used and no card data is stored or sent.
-   To use a real gateway (e.g. Stripe test mode) replace
-   processPayment() with a call to your back end.            */
+   Supabase only records the plan and amount in "payments".
+   A real gateway needs server code (e.g. a Supabase Edge
+   Function) that confirms payment before upgrading.         */
 const PLANS = { monthly: { label: "Monthly", price: "$4.99", note: "per month" }, yearly: { label: "Yearly", price: "$39.99", note: "per year (save 33%)" } };
 let chosenPlan = "monthly";
 const modal = $("#modal");
@@ -985,9 +867,6 @@ const closeModal = () => { modal.hidden = true; };
 function openModal(plan) {
   if (!currentUser()) { toast("Please log in first.", "warn"); return setTimeout(() => go("/login?next=" + encodeURIComponent("/premium")), 800); }
   chosenPlan = plan;
-  if (STRIPE_ON) {      // real Stripe test checkout; card details go to Stripe, not to FixIt
-    return api("pay", { plan }).then(r => r.ok ? location.assign(r.url) : toast(r.error, "warn"));
-  }
   $("#pay-summary").textContent = `${PLANS[plan].label} plan – ${PLANS[plan].price} ${PLANS[plan].note}`;
   $("#pay-err").textContent = "";
   modal.hidden = false; $("#card-name").focus();
@@ -1026,7 +905,7 @@ $("#pay-form").addEventListener("submit", async e => {
     await updateUser({ plan: "premium", premiumSince: new Date().toISOString(), premiumPlan: chosenPlan });
     closeModal(); updateChrome("premium"); INIT.premium();
     toast("🎉 Payment successful (test mode). Premium unlocked!");
-  } catch (ex) { err.textContent = ex.message; }
+  } catch (ex) { err.textContent = friendly(ex); }
   btn.disabled = false; btn.textContent = "Pay now (test mode)";
 });
 INIT.premium = () => {
@@ -1049,17 +928,17 @@ function resetContactForm() {
   $("#contact-err").textContent = ""; $("#contact-title").textContent = "Add a contact";
 }
 async function changeHelpers(action, item) {   // action = "save" or "delete"
-  if (SERVER) {
-    const r = await api("helper/" + action, item);
-    if (r.ok) HELPER_LIST = r.helpers;
-    return r;
-  }
-  const rest = getHelpers().filter(h => h.id !== item.id);
-  const list = action === "delete" ? rest
-    : item.id ? getHelpers().map(h => h.id === item.id ? item : h)
-    : [...rest, { ...item, id: Date.now().toString(36) }];
-  return write("helpers", list) ? { ok: true } : { ok: false, error: "Browser storage is full. Use a smaller photo." };
+  const { id, type, name, phone, photo } = item;
+  const row = { type, name, phone, photo: photo || "" };
+  try {
+    if (action === "delete") await run(sb.from("contacts").delete().eq("id", id).select().single(), "Delete contact");
+    else if (id) await run(sb.from("contacts").update(row).eq("id", id).select().single(), "Update contact");
+    else await run(sb.from("contacts").insert(row).select().single(), "Add contact");
+    await loadContacts();
+    return { ok: true };
+  } catch (e) { return { ok: false, error: friendly(e) }; }
 }
+
 $("#contact-type").innerHTML = Object.entries(HELPER_TYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
 $("#contact-photo").addEventListener("change", e => {
   const f = e.target.files[0]; if (!f) return;
@@ -1071,12 +950,14 @@ $("#contact-photo").addEventListener("change", e => {
 $("#contact-form").addEventListener("submit", async e => {
   e.preventDefault();
   const item = { id: editId, type: $("#contact-type").value, name: $("#contact-name").value.trim(), phone: $("#contact-phone").value.trim(), photo: editPhoto };
-  const err = $("#contact-err");
+  const err = $("#contact-err"); err.textContent = "";
   if (item.name.length < 2) return err.textContent = "Please enter the person's name.";
-  if (!/^\+?[\d\s-]{7,20}$/.test(item.phone)) return err.textContent = "Please enter a valid phone number.";
-  const r = await changeHelpers("save", item);
-  if (!r.ok) return err.textContent = r.error;
-  resetContactForm(); renderContacts(); toast("Contact saved");
+  if (!/^\+?[\d -]{7,20}$/.test(item.phone)) return err.textContent = "Please enter a valid phone number.";
+  await busy($("#contact-form [type=submit]"), "Saving…", async () => {
+    const r = await changeHelpers("save", item);
+    if (!r.ok) return err.textContent = r.error;
+    resetContactForm(); renderContacts(); toast("Contact saved");
+  });
 });
 $("#contact-cancel").addEventListener("click", resetContactForm);
 $("#contact-list").addEventListener("click", async e => {
@@ -1089,28 +970,42 @@ $("#contact-list").addEventListener("click", async e => {
   }
   if (del && confirm("Delete this contact?")) {
     const h = getHelpers().find(x => String(x.id) === del.dataset.remove); if (!h) return;
-    const r = await changeHelpers("delete", h);
-    if (!r.ok) return toast(r.error, "warn");
-    resetContactForm(); renderContacts();
+    await busy(del, "Deleting…", async () => {
+      const r = await changeHelpers("delete", h);
+      if (!r.ok) return toast(r.error, "warn");
+      resetContactForm(); renderContacts(); toast("Contact deleted");
+    });
   }
 });
-INIT.contacts = () => { resetContactForm(); renderContacts(); };
+INIT.contacts = () => {
+  resetContactForm(); renderContacts();
+  loadContacts().then(() => { if (curView === "contacts") renderContacts(); })
+    .catch(e => toast("Could not load contacts: " + friendly(e), "warn"));
+};
 
 /* ---------- Header buttons + start-up ---------- */
-$("#theme-toggle").addEventListener("click", () => setTheme(getTheme() === "dark" ? "light" : "dark"));
+$("#theme-toggle").addEventListener("click", () => chooseTheme(getTheme() === "dark" ? "light" : "dark"));
 $("#menu-toggle").addEventListener("click", () => {
   const o = $("#main-nav").classList.toggle("open"); $("#menu-toggle").setAttribute("aria-expanded", o);
 });
 $("#year").textContent = new Date().getFullYear();
 setTheme(getTheme());
 (async () => {
-  await connectServer();
-  const sid = new URLSearchParams(location.search).get("session_id");   // back from Stripe
-  if (SERVER && sid) {
-    const r = await api("confirm", { session_id: sid });
-    if (r.ok) setMe(r);
-    toast(r.ok ? "🎉 Payment successful (test mode). Premium unlocked!" : r.error, r.ok ? "ok" : "warn");
-    history.replaceState(null, "", location.pathname + location.hash);
+  if (!sb) {
+    guidesError = "The database library did not load. Check your internet connection.";
+    toast(guidesError, "warn");
+  } else {
+    toast("Loading FixIt…");
+    // logged out in another tab, or the session expired
+    sb.auth.onAuthStateChange(event => {
+      if (event === "SIGNED_OUT" && ME) { forgetUser(); setTimeout(route, 0); }
+    });
+    await Promise.all([
+      loadGuides(),
+      loadContacts().catch(e => toast("Could not load contacts: " + friendly(e), "warn")),
+      loadUser().catch(e => toast("Could not load your account: " + friendly(e), "warn"))
+    ]);
+    if (guidesError) toast(guidesError, "warn");
   }
   window.addEventListener("hashchange", route);
   route();
